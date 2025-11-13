@@ -1,0 +1,56 @@
+<html>
+<head>
+<title>rabinkarp.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+rabinkarp.java</font>
+</center></td></tr></table>
+<pre><span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.*;</span>
+
+<span class="s0">public class </span><span class="s1">rabinkarp </span><span class="s2">{</span>
+    <span class="s0">public static void </span><span class="s1">main</span><span class="s2">(</span><span class="s1">String</span><span class="s2">[] </span><span class="s1">args</span><span class="s2">) {</span>
+        <span class="s1">String text </span><span class="s2">= </span><span class="s3">&quot;hellohellohello&quot;</span><span class="s2">;</span>
+        <span class="s1">String pattern </span><span class="s2">= </span><span class="s3">&quot;lo&quot;</span><span class="s2">;</span>
+
+        <span class="s0">int </span><span class="s1">n </span><span class="s2">= </span><span class="s1">text</span><span class="s2">.</span><span class="s1">length</span><span class="s2">();</span>
+        <span class="s0">int </span><span class="s1">m </span><span class="s2">= </span><span class="s1">pattern</span><span class="s2">.</span><span class="s1">length</span><span class="s2">();</span>
+        <span class="s0">long </span><span class="s1">base </span><span class="s2">= </span><span class="s4">256</span><span class="s2">;</span>
+        <span class="s0">long </span><span class="s1">mod </span><span class="s2">= </span><span class="s4">1000000007</span><span class="s2">;</span>
+
+        <span class="s0">long </span><span class="s1">patternHash </span><span class="s2">= </span><span class="s4">0</span><span class="s2">;</span>
+        <span class="s0">long </span><span class="s1">textHash </span><span class="s2">= </span><span class="s4">0</span><span class="s2">;</span>
+        <span class="s0">long </span><span class="s1">power </span><span class="s2">= </span><span class="s4">1</span><span class="s2">;</span>
+
+        <span class="s0">for </span><span class="s2">(</span><span class="s0">int </span><span class="s1">i </span><span class="s2">= </span><span class="s4">0</span><span class="s2">; </span><span class="s1">i </span><span class="s2">&lt; </span><span class="s1">m </span><span class="s2">- </span><span class="s4">1</span><span class="s2">; </span><span class="s1">i</span><span class="s2">++) </span><span class="s1">power </span><span class="s2">= (</span><span class="s1">power </span><span class="s2">* </span><span class="s1">base</span><span class="s2">) % </span><span class="s1">mod</span><span class="s2">;</span>
+        <span class="s0">for </span><span class="s2">(</span><span class="s0">int </span><span class="s1">i </span><span class="s2">= </span><span class="s4">0</span><span class="s2">; </span><span class="s1">i </span><span class="s2">&lt; </span><span class="s1">m</span><span class="s2">; </span><span class="s1">i</span><span class="s2">++) {</span>
+            <span class="s1">patternHash </span><span class="s2">= (</span><span class="s1">patternHash </span><span class="s2">* </span><span class="s1">base </span><span class="s2">+ </span><span class="s1">pattern</span><span class="s2">.</span><span class="s1">charAt</span><span class="s2">(</span><span class="s1">i</span><span class="s2">)) % </span><span class="s1">mod</span><span class="s2">;</span>
+            <span class="s1">textHash </span><span class="s2">= (</span><span class="s1">textHash </span><span class="s2">* </span><span class="s1">base </span><span class="s2">+ </span><span class="s1">text</span><span class="s2">.</span><span class="s1">charAt</span><span class="s2">(</span><span class="s1">i</span><span class="s2">)) % </span><span class="s1">mod</span><span class="s2">;</span>
+        <span class="s2">}</span>
+
+        <span class="s0">for </span><span class="s2">(</span><span class="s0">int </span><span class="s1">i </span><span class="s2">= </span><span class="s4">0</span><span class="s2">; </span><span class="s1">i </span><span class="s2">&lt;= </span><span class="s1">n </span><span class="s2">- </span><span class="s1">m</span><span class="s2">; </span><span class="s1">i</span><span class="s2">++) {</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">patternHash </span><span class="s2">== </span><span class="s1">textHash</span><span class="s2">) {</span>
+                <span class="s0">if </span><span class="s2">(</span><span class="s1">text</span><span class="s2">.</span><span class="s1">substring</span><span class="s2">(</span><span class="s1">i</span><span class="s2">, </span><span class="s1">i </span><span class="s2">+ </span><span class="s1">m</span><span class="s2">).</span><span class="s1">equals</span><span class="s2">(</span><span class="s1">pattern</span><span class="s2">)) {</span>
+                    <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Match at: &quot; </span><span class="s2">+ </span><span class="s1">i</span><span class="s2">);</span>
+                <span class="s2">}</span>
+            <span class="s2">}</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">i </span><span class="s2">&lt; </span><span class="s1">n </span><span class="s2">- </span><span class="s1">m</span><span class="s2">) {</span>
+                <span class="s1">textHash </span><span class="s2">= (</span><span class="s1">textHash </span><span class="s2">- </span><span class="s1">text</span><span class="s2">.</span><span class="s1">charAt</span><span class="s2">(</span><span class="s1">i</span><span class="s2">) * </span><span class="s1">power</span><span class="s2">) % </span><span class="s1">mod</span><span class="s2">;</span>
+                <span class="s0">if </span><span class="s2">(</span><span class="s1">textHash </span><span class="s2">&lt; </span><span class="s4">0</span><span class="s2">) </span><span class="s1">textHash </span><span class="s2">+= </span><span class="s1">mod</span><span class="s2">;</span>
+                <span class="s1">textHash </span><span class="s2">= (</span><span class="s1">textHash </span><span class="s2">* </span><span class="s1">base </span><span class="s2">+ </span><span class="s1">text</span><span class="s2">.</span><span class="s1">charAt</span><span class="s2">(</span><span class="s1">i </span><span class="s2">+ </span><span class="s1">m</span><span class="s2">)) % </span><span class="s1">mod</span><span class="s2">;</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>
